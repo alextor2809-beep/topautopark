@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТопАвтоПарк и КушатьНесу — подключение к Яндекс Про под 1% (50 ₽/сутки)</title>
+  <meta name="description" content="Официальное подключение водителей Яндекс Такси (ТопАвтоПарк) и курьеров Яндекс Доставки (КушатьНесу) в Санкт-Петербурге и по всей России. Комиссия парка 1% или 50 ₽/сутки для СМЗ и ИП, 2% или 100 ₽/сутки для физлиц." />
+  <link rel="canonical" href="https://topautopark.ru" />
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #0D0E12; color: #F4F4F6; font-family: system-ui, -apple-system, sans-serif; }
+    .yandex-yellow { background-color: #FCE000; color: #0D0E12; }
+    .yandex-yellow:hover { background-color: #ffe838; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0D0E12]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FCE000] text-lg font-black text-[#0D0E12]">Я</span>
+        <div>
+          <div class="text-base font-extrabold text-white">ТопАвтоПарк <span class="text-[#FCE000]">×</span> КушатьНесу</div>
+          <div class="text-[11px] text-zinc-400">Официальный партнёр Яндекс Про</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tel:+79523701350" class="hidden text-sm font-bold text-white hover:text-[#FCE000] md:inline-block">+7 (952) 370-13-50</a>
+        <a href="https://wa.me" target="_blank" rel="noopener" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200">WhatsApp</a>
+        <a href="https://t.me" target="_blank" rel="noopener" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200">Telegram</a>
+        <a href="#manual-form" class="yandex-yellow rounded-lg px-3.5 py-2 text-xs font-bold">Ручная анкета</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mx-auto max-w-6xl px-4 pt-8 pb-14 md:pt-12">
+      <div class="grid items-start gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#FCE000]/30 bg-[#FCE000]/10 px-3.5 py-1 text-xs font-semibold text-[#FCE000]">
+            ⚡ Подключение за 10 минут по всей России
+          </div>
+          <h1 class="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl">
+            Подключение к Яндекс Про: <span class="text-[#FCE000]">водители такси</span> и <span class="text-[#FCE000]">курьеры</span>
+          </h1>
+          <p class="mt-4 text-base text-zinc-300">
+            Прозрачные условия без скрытых комиссий. Переводим из других парков с сохранением рейтинга и приоритета.
+          </p>
+
+          <div class="mt-6">
+            <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">Выберите направление:</div>
+            <div class="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-1.5">
+              <button id="tab-courier" type="button" onclick="selectPark('courier')" class="rounded-xl bg-[#FCE000] px-3 py-3 text-left transition">
+                <div class="text-sm font-black text-[#0D0E12]">🎒 Кушать Несу</div>
+                <div class="text-[11px] font-medium text-[#0D0E12]/80">Курьеры: пеший / вело / авто</div>
+              </button>
+              <button id="tab-taxi" type="button" onclick="selectPark('taxi')" class="rounded-xl px-3 py-3 text-left text-zinc-300 transition hover:bg-white/5">
+                <div class="text-sm font-black text-white">🚕 Топ Автопарк</div>
+                <div class="text-[11px] font-medium text-zinc-400">Водители Яндекс Такси</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <h2 id="park-title" class="text-lg font-extrabold text-white">Курьерский парк «Кушать Несу» (Яндекс Доставка)</h2>
+            <p id="park-desc" class="mt-1.5 text-sm text-zinc-300">
+              Работайте пешком, на велосипеде, самокате или на личном авто в любом городе России. Для пеших и велокурьеров ВУ и стаж не нужны.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a id="direct-yandex-link" href="https://yandex.ru" target="_blank" rel="noopener" class="yandex-yellow inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold">
+                Открыть форму в новом окне ↗
+              </a>
+              <a href="#manual-form" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white">
+                Отправить фото документов
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3">
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
+              <div class="text-xl font-black text-[#FCE000]">1%</div>
+              <div class="mt-0.5 text-xs text-zinc-400">или 50 ₽/сутки для СМЗ и ИП</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
+              <div class="text-xl font-black text-white">2%</div>
+              <div class="mt-0.5 text-xs text-zinc-400">или 100 ₽/сутки для физлиц</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
+              <div class="text-xl font-black text-[#FCE000]">24/7</div>
+              <div class="mt-0.5 text-xs text-zinc-400">вывод 2% (мин. 20 ₽)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-3xl border border-white/15 bg-white shadow-2xl">
+            <div class="flex items-center justify-between border-b border-zinc-200 bg-zinc-100 px-4 py-2.5">
+              <span id="iframe-badge" class="text-xs font-bold text-zinc-800">Официальная регистрация: КушатьНесу</span>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">Автоподключение 3 мин</span>
+            </div>
+            <iframe id="yandex-iframe" title="Регистрация Яндекс Про" src="https://yandex.ru" width="100%" height="560" class="w-full border-0"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="tariffs" class="border-t border-white/10 bg-white/[0.02] py-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-2xl font-black text-white sm:text-3xl">Честные тарифы на выбор</h2>
+        <p class="mt-2 text-sm text-zinc-400">Выбирайте выгодный вариант под свой график — процент с заказов или фиксированная плата в день выхода на линию.</p>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <div class="rounded-3xl border-2 border-[#FCE000] bg-white/[0.04] p-6">
+            <span class="rounded-full bg-[#FCE000] px-3 py-1 text-xs font-black text-[#0D0E12]">Самый выгодный</span>
+            <h3 class="mt-4 text-xl font-extrabold text-white">Самозанятые (НПД) и ИП</h3>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-[#FCE000]">1%</span>
+              <span class="text-sm text-zinc-400">или</span>
+              <span class="text-2xl font-black text-white">50 ₽ / сутки</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>✓ Минимальная комиссия парка на выбор</li>
+              <li>✓ Приоритет в распределении заказов от Яндекса</li>
+              <li>✓ Прямые выплаты и чек в «Мой налог»</li>
+              <li>✓ Покупка смен и заправки с баланса Таксометра</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-white/15 bg-white/[0.03] p-6">
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-zinc-300">Без статуса СМЗ / ИП</span>
+            <h3 class="mt-4 text-xl font-extrabold text-white">Физические лица</h3>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-white">2%</span>
+              <span class="text-sm text-zinc-400">или</span>
+              <span class="text-2xl font-black text-white">100 ₽ / сутки</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>✓ Не нужно оформлять самозанятость или ИП</li>
+              <li>✓ Быстрый старт за 10 минут по паспорту / ВУ</li>
+              <li>✓ Подходит для подработки по выходным и вечерам</li>
+              <li>✓ Переход на тариф 1% после оформления НПД</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-white/15 bg-white/[0.03] p-6">
+            <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">Выплаты 24/7</span>
+            <h3 class="mt-4 text-xl font-extrabold text-white">Вывод средств на карту</h3>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-emerald-400">2%</span>
+              <span class="text-sm text-zinc-400">(минимум 20 ₽)</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>✓ Моментальный вывод прямо внутри Яндекс Про</li>
+              <li>✓ Перевод на карту любого российского банка</li>
+              <li>✓ Работает круглосуточно, в выходные и праздники</li>
+              <li>✓ Без заявок диспетчеру и ожидания будних дней</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manual-form" class="border-t border-white/10 py-14">
+      <div class="mx-auto max-w-3xl px-4">
+        <div class="rounded-3xl border border-white/15 bg-white/[0.03] p-6 sm:p-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#FCE000]">Ручное подключение за 10 минут</span>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">Отправить анкету и фото документов</h2>
+          <p class="mt-2 text-sm text-zinc-400">
+            Если не хотите заполнять авторегистрацию сами — прикрепите фото документов ниже. Диспетчер подключит вас и напишет в WhatsApp или Telegram.
+          </p>
+
+          <form id="lead-form" class="mt-6 space-y-4">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-zinc-300">Куда подключаемся *</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-3 text-sm font-semibold text-white">
+                  <input type="radio" name="park" value="Кушать Несу (Курьер)" checked onchange="toggleCourierFormat(true)" class="accent-[#FCE000]" />
+                  <span>🎒 Кушать Несу</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-3 text-sm font-semibold text-white">
+                  <input type="radio" name="park" value="Топ Автопарк (Водитель такси)" onchange="toggleCourierFormat(false)" class="accent-[#FCE000]" />
+                  <span>🚕 Топ Автопарк</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="courier-format-block">
+              <label class="mb-1.5 block text-xs font-bold text-zinc-300">Формат доставки</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 p-2.5 text-xs font-semibold text-white">
+                  <input type="radio" name="courierFormat" value="Пеший" checked class="accent-[#FCE000]" />
+                  <span>🚶 Пеший</span>
+                </label>
+                <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 p-2.5 text-xs font-semibold text-white">
+                  <input type="radio" name="courierFormat" value="Вело / Самокат" class="accent-[#FCE000]" />
+                  <span>🚲 Вело</span>
+                </label>
+                <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 p-2.5 text-xs font-semibold text-white">
+                  <input type="radio" name="courierFormat" value="На авто" class="accent-[#FCE000]" />
+                  <span>🚗 Авто</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-bold text-zinc-300">Фамилия Имя Отчество *</label>
+                <input type="text" name="fullName" required placeholder="Иванов Иван Иванович" class="w-full rounded-xl border border-white/15 bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FCE000]" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-bold text-zinc-300">Телефон (WhatsApp / Telegram) *</label>
+                <input type="tel" name="phone" required placeholder="+7 (999) 000-00-00" class="w-full rounded-xl border border-white/15 bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FCE000]" />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-bold text-zinc-300">Город работы *</label>
+                <input type="text" name="city" required placeholder="Санкт-Петербург" class="w-full rounded-xl border border-white/15 bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FCE000]" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-bold text-zinc-300">Желаемый тариф *</label>
+                <select name="tariff" class="w-full rounded-xl border border-white/15 bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#FCE000]">
+                  <option value="1% с заказов (СМЗ / ИП)">1% с заказов (Самозанятый / ИП)</option>
+                  <option value="50 ₽ в сутки (СМЗ / ИП)">50 ₽ в сутки (Самозанятый / ИП)</option>
+                  <option value="2% с заказов (Физлицо)">2% с заказов (Физлицо без СМЗ/ИП)</option>
+                  <option value="100 ₽ в сутки (Физлицо)">100 ₽ в сутки (Физлицо без СМЗ/ИП)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-zinc-300">Фото документов (паспорт главная + прописка; для водителей — ВУ и СТС с двух сторон)</label>
+              <input id="doc-files" type="file" multiple accept="image/*,.pdf" onchange="renderFileList()" class="block w-full cursor-pointer rounded-xl border border-dashed border-white/25 bg-[#0D0E12] px-3.5 py-3 text-xs text-zinc-300 file:mr-3 file:rounded-lg file:border-0 file:bg-[#FCE000] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#0D0E12]" />
+              <ul id="file-list" class="mt-2 space-y-1.5 text-xs text-zinc-300"></ul>
+            </div>
+
+            <label class="flex items-start gap-2.5 text-xs text-zinc-400">
+              <input type="checkbox" required checked class="mt-0.5 accent-[#FCE000]" />
+              <span>Согласен на обработку персональных данных в соответствии с <button type="button" onclick="document.getElementById('policy-modal').classList.remove('hidden')" class="text-[#FCE000] underline">Политикой конфиденциальности (152-ФЗ)</button> для подключения к сервису Яндекс Про.</span>
+            </label>
+
+            <div id="form-status" class="hidden rounded-xl p-3.5 text-sm font-semibold"></div>
+
+            <button id="submit-btn" type="submit" class="yandex-yellow w-full rounded-xl py-3.5 text-sm font-black transition">
+              Отправить заявку на подключение
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="border-t border-white/10 bg-white/[0.02] py-14">
+      <div class="mx-auto max-w-4xl px-4">
+        <h2 class="text-2xl font-black text-white">Частые вопросы перед подключением</h2>
+        <div class="mt-6 space-y-3">
+          <details class="rounded-2xl border border-white/10 bg-[#0D0E12] p-4" open>
+            <summary class="cursor-pointer text-sm font-bold text-white">Можно ли перейти к вам из другого парка с сохранением рейтинга?</summary>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Да. Ваш рейтинг, активность и приоритет привязаны к вашему профилю Яндекс Про, а не к старому парку. После подключения просто переключите парк в профиле и продолжайте работать.</p>
+          </details>
+          <details class="rounded-2xl border border-white/10 bg-[#0D0E12] p-4">
+            <summary class="cursor-pointer text-sm font-bold text-white">Какие документы нужны для старта?</summary>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Для пеших и велокурьеров («Кушать Несу») нужен только паспорт (главный разворот и страница с пропиской). Для водителей такси («Топ Автопарк») и автокурьеров — паспорт, ВУ с двух сторон и СТС с двух сторон.</p>
+          </details>
+          <details class="rounded-2xl border border-white/10 bg-[#0D0E12] p-4">
+            <summary class="cursor-pointer text-sm font-bold text-white">Как работает вывод заработанных денег?</summary>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-400">Вывод средств доступен 24/7 прямо в приложении Яндекс Про на карту любого банка РФ. Комиссия за перевод составляет 2% (минимум 20 ₽ за операцию).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-xs text-zinc-400">
+    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center">
+      <div>
+        <div class="font-bold text-zinc-200">ТопАвтоПарк × КушатьНесу — официальный партнёр Яндекс Про</div>
+        <div class="mt-1">ИП Торошелидзе Александр Георгиевич • ИНН 110212619899</div>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="tel:+79523701350" class="font-bold text-white hover:text-[#FCE000]">+7 (952) 370-13-50</a>
+        <button type="button" onclick="document.getElementById('policy-modal').classList.remove('hidden')" class="underline hover:text-white">Политика обработки данных (152-ФЗ)</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="max-w-lg rounded-2xl border border-white/15 bg-[#14161D] p-6 text-xs leading-relaxed text-zinc-300">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Политика конфиденциальности (152-ФЗ)</h3>
+        <button type="button" onclick="document.getElementById('policy-modal').classList.add('hidden')" class="text-lg font-bold text-zinc-400 hover:text-white">✕</button>
+      </div>
+      <p class="mt-3">Оператор персональных данных: ИП Торошелидзе Александр Георгиевич, ИНН 110212619899. Передаваемые через форму сайта сведения и копии документов используются исключительно для регистрации и подключения пользователя в системе Яндекс Про («ТопАвтоПарк» и «КушатьНесу»).</p>
+    </div>
+  </div>
+
+  <script>
+    const YANDEX_BASE = ["https://", "forms.", "fleet.", "yandex.ru", "/forms?ref_id="].join("");
+    const PARKS = {
+      courier: {
+        title: "Курьерский парк «Кушать Несу» (Яндекс Доставка)",
+        desc: "Работайте пешком, на велосипеде, самокате или на личном авто в любом городе России. Для пеших и велокурьеров ВУ и стаж не нужны.",
+        badge: "Официальная регистрация: КушатьНесу",
+        refId: "2be82d95179a4cefa4537bbd014f751d"
+      },
+      taxi: {
+        title: "Таксопарк «Топ Автопарк» (Яндекс Такси)",
+        desc: "Подключение водителей на личном или арендованном автомобиле в Санкт-Петербурге и регионах РФ. Моментальные выплаты 24/7, покупка смен и заправки с баланса Таксометра.",
+        badge: "Официальная регистрация: ТопАвтоПарк",
+        refId: "d582e62c1ab943c4b272fd7fe56627a7"
+      }
+    };
+
+    function selectPark(type) {
+      const d = PARKS[type];
+      document.getElementById("park-title").textContent = d.title;
+      document.getElementById("park-desc").textContent = d.desc;
+      document.getElementById("iframe-badge").textContent = d.badge;
+      document.getElementById("direct-yandex-link").href = YANDEX_BASE + d.refId;
+      document.getElementById("yandex-iframe").src = YANDEX_BASE + d.refId + "&iframe=true&lang=ru";
+
+      const isCourier = type === "courier";
+      const tc = document.getElementById("tab-courier");
+      const tt = document.getElementById("tab-taxi");
+      tc.className = isCourier ? "rounded-xl bg-[#FCE000] px-3 py-3 text-left transition" : "rounded-xl px-3 py-3 text-left text-zinc-300 transition hover:bg-white/5";
+      tc.querySelector("div:first-child").className = isCourier ? "text-sm font-black text-[#0D0E12]" : "text-sm font-black text-white";
+      tc.querySelector("div:last-child").className = isCourier ? "text-[11px] font-medium text-[#0D0E12]/80" : "text-[11px] font-medium text-zinc-400";
+      tt.className = !isCourier ? "rounded-xl bg-[#FCE000] px-3 py-3 text-left transition" : "rounded-xl px-3 py-3 text-left text-zinc-300 transition hover:bg-white/5";
+      tt.querySelector("div:first-child").className = !isCourier ? "text-sm font-black text-[#0D0E12]" : "text-sm font-black text-white";
+      tt.querySelector("div:last-child").className = !isCourier ? "text-[11px] font-medium text-[#0D0E12]/80" : "text-[11px] font-medium text-zinc-400";
+
+      const radio = document.querySelector(`input[name="park"][value="${isCourier ? "Кушать Несу (Курьер)" : "Топ Автопарк (Водитель такси)"}"]`);
+      if (radio) radio.checked = true;
+      toggleCourierFormat(isCourier);
+    }
+
+    function toggleCourierFormat(show) {
+      document.getElementById("courier-format-block").style.display = show ? "block" : "none";
+    }
+
+    let selectedFiles = [];
+    function renderFileList() {
+      const input = document.getElementById("doc-files");
+      selectedFiles = Array.from(input.files || []);
+      document.getElementById("file-list").innerHTML = selectedFiles.map((f, i) =>
+        `<li class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-1.5"><span class="truncate pr-2">${f.name} (${(f.size / 1048576).toFixed(1)} МБ)</span><button type="button" onclick="removeFile(${i})" class="font-bold text-red-400">Удалить</button></li>`
+      ).join("");
+    }
+
+    function removeFile(idx) {
+      selectedFiles.splice(idx, 1);
+      const dt = new DataTransfer();
+      selectedFiles.forEach(f => dt.items.add(f));
+      document.getElementById("doc-files").files = dt.files;
+      renderFileList();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => selectPark("courier"));
+  </script>
+</body>
+</html>
